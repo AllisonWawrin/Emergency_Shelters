@@ -157,7 +157,8 @@
 <body>
     
     
-            <div class="folium-map" id="map_fb20187da64dd8b8729b4c5219fb53ec" ></div>
+            <div class="folium-map" id="map_fb20187da64dd8b8729b4c5219fb53ec" ><aside aria-label="Potential vulnerability map legend" style="position:absolute;bottom:28px;left:15px;z-index:1000;background:white;color:#333;border:1px solid #999;border-radius:7px;padding:12px 15px;box-shadow:0 1px 5px #0003;font:14px/1.5 Arial,sans-serif;width:310px;max-width:calc(100% - 30px);max-height:48vh;overflow:auto;box-sizing:border-box;">
+<strong style="font-size:16px">Potential vulnerability</strong><br>Number of elevated indicators<br><div><span aria-hidden="true" style="display:inline-block;width:17px;height:17px;border:1px solid #999;background:#fff5eb;vertical-align:middle;margin-right:8px"></span>0 – No elevated indicators</div><div><span aria-hidden="true" style="display:inline-block;width:17px;height:17px;border:1px solid #999;background:#fdd0a2;vertical-align:middle;margin-right:8px"></span>1 – One elevated indicator</div><div><span aria-hidden="true" style="display:inline-block;width:17px;height:17px;border:1px solid #999;background:#f16913;vertical-align:middle;margin-right:8px"></span>2 – Two elevated indicators</div><div><span aria-hidden="true" style="display:inline-block;width:17px;height:17px;border:1px solid #999;background:#a63603;vertical-align:middle;margin-right:8px"></span>3 – Three elevated indicators</div><div><span aria-hidden="true" style="display:inline-block;width:17px;height:17px;border:1px solid #999;background:#d1d5db;vertical-align:middle;margin-right:8px"></span>Missing or unclassified</div><br><strong>Elevated indicator thresholds:</strong><br>Disability prevalence ≥ 13.67%<br>Straight-line distance to nearest reported wheelchair-accessible shelter ≥ 3.64 miles<br>Households without vehicles ≥ 14.97%<br><em>Statewide upper-quartile thresholds</em></aside></div>
         
 </body>
 <script>
@@ -71681,22 +71682,5 @@
             marker_cluster_8c2494beaa6feb1b2eb3fe4bce827b6e.addTo(feature_group_018b9a0b1bed682723f8e6211164a561);
         
 
-(function () {
-    const map = map_fb20187da64dd8b8729b4c5219fb53ec;
-    const layer = geo_json_55a008312926f6c923cbf35ea121df40;
-    const legend = L.control({position: 'bottomleft'});
-    legend.onAdd = function () {
-        const div = L.DomUtil.create('div', 'vulnerability-legend');
-        div.style.cssText = 'background:white;padding:12px 15px;border:1px solid #999;border-radius:7px;box-shadow:0 1px 5px #0003;color:#333;font:14px/1.5 Arial,sans-serif;width:310px;max-width:calc(100vw - 35px);max-height:45vh;overflow:auto;';
-        div.innerHTML = `<strong style="font-size:16px">Potential vulnerability</strong><br>Number of elevated indicators<br>` +
-        [['#fff5eb','0 – No elevated indicators'],['#fdd0a2','1 – One elevated indicator'],['#f16913','2 – Two elevated indicators'],['#a63603','3 – Three elevated indicators'],['#d1d5db','Missing or unclassified']].map(([color,label]) => `<div><span style="display:inline-block;width:17px;height:17px;border:1px solid #999;background:${color};vertical-align:middle;margin-right:8px"></span>${label}</div>`).join('') + `<br><strong>Elevated indicator thresholds:</strong><br>Disability prevalence ≥ 13.67%<br>Straight-line distance to nearest reported wheelchair-accessible shelter ≥ 3.64 miles<br>Households without vehicles ≥ 14.97%<br><em>Statewide upper-quartile thresholds</em>`;
-        L.DomEvent.disableClickPropagation(div);
-        L.DomEvent.disableScrollPropagation(div);
-        return div;
-    };
-    if (map.hasLayer(layer)) legend.addTo(map);
-    map.on('overlayadd', e => { if (e.layer === layer) legend.addTo(map); });
-    map.on('overlayremove', e => { if (e.layer === layer) legend.remove(); });
-})();
 </script>
 </html>
