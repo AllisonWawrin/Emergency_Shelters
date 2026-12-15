@@ -1,0 +1,762 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Emergency Shelter Accessibility in New Jersey</title>
+
+<style>
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0;
+        font-family: Arial, Helvetica, sans-serif;
+        line-height: 1.7;
+        color: #263238;
+        background: #f1f5f9;
+    }
+
+    header {
+        background: #17354d;
+        color: white;
+        padding: 55px 25px;
+        text-align: center;
+    }
+
+    header h1 {
+        max-width: 1000px;
+        margin: auto;
+        font-size: 2.3rem;
+        line-height: 1.3;
+    }
+
+    header p {
+        color: #e2e8f0;
+    }
+
+    nav {
+        background: #254b63;
+        padding: 14px;
+        text-align: center;
+    }
+
+    nav a {
+        display: inline-block;
+        color: white;
+        margin: 5px 12px;
+        text-decoration: none;
+    }
+
+    nav a:hover {
+        text-decoration: underline;
+    }
+
+    main {
+        max-width: 1150px;
+        margin: auto;
+        background: white;
+        padding: 35px;
+    }
+
+    section {
+        margin-bottom: 45px;
+    }
+
+    h2 {
+        color: #17354d;
+        border-bottom: 2px solid #dbe5ec;
+        padding-bottom: 8px;
+    }
+
+    h3 {
+        color: #254b63;
+    }
+
+    .statistics {
+        display: grid;
+        grid-template-columns:
+            repeat(auto-fit, minmax(180px, 1fr));
+        gap: 15px;
+        margin: 30px 0;
+    }
+
+    .stat {
+        background: #edf4f8;
+        border-top: 4px solid #3178a5;
+        padding: 20px;
+        text-align: center;
+        border-radius: 5px;
+    }
+
+    .stat strong {
+        display: block;
+        font-size: 2rem;
+        color: #17354d;
+    }
+
+    .map-image {
+        display: block;
+        width: 100%;
+        max-width: 780px;
+        height: auto;
+        margin: 20px auto;
+    }
+
+    figure {
+        margin: 25px 0;
+    }
+
+    figcaption {
+        color: #52616b;
+        font-size: 0.95rem;
+        max-width: 800px;
+        margin: auto;
+    }
+
+    iframe {
+        width: 100%;
+        height: 780px;
+        border: 1px solid #cbd5e1;
+        border-radius: 5px;
+    }
+
+    .note {
+        background: #fff5eb;
+        border-left: 4px solid #c65e30;
+        padding: 18px;
+        margin: 20px 0;
+    }
+
+    table {
+        width: 100%;
+        border-collapse: collapse;
+        margin: 20px 0;
+    }
+
+    th, td {
+        padding: 12px;
+        border-bottom: 1px solid #dbe5ec;
+        text-align: left;
+    }
+
+    th {
+        background: #17354d;
+        color: white;
+    }
+
+    tr:nth-child(even) {
+        background: #f1f5f9;
+    }
+
+    a {
+        color: #175c8c;
+    }
+
+    footer {
+        background: #17354d;
+        color: white;
+        padding: 25px;
+        text-align: center;
+    }
+
+    @media (max-width: 600px) {
+        main { padding: 18px; }
+        header h1 { font-size: 1.7rem; }
+        iframe { height: 650px; }
+    }
+    .map-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 24px;
+        align-items: start;
+        margin: 25px 0;
+    }
+
+    .map-grid figure { margin: 0; min-width: 0; }
+    .map-grid .map-image { margin: 0 auto 15px; }
+
+    @media (max-width: 768px) {
+        .map-grid { grid-template-columns: 1fr; }
+    }
+
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>Emergency Shelter Accessibility and
+    Disability Vulnerability in New Jersey</h1>
+
+    <p>A Geospatial Analysis of Shelter Proximity,
+    Accessibility Reporting, and Community Vulnerability</p>
+
+    <p>Allison Wawrin<br>
+    Command-Line GIS | Rutgers University | Fall 2026</p>
+</header>
+
+<nav>
+    <a href="#introduction">Introduction</a>
+    <a href="#prevalence">Disability Prevalence</a>
+    <a href="#priority">Priority Communities</a>
+    <a href="#interactive">Interactive Map</a>
+    <a href="#findings">Findings</a>
+    <a href="#methods">Methodology</a>
+    <a href="#conclusion">Conclusion</a>
+</nav>
+
+<main>
+
+<section id="introduction">
+
+<h2>Introduction</h2>
+
+<p>
+Accessible emergency shelters are an important component
+of inclusive emergency preparedness. Individuals with
+disabilities may encounter physical, transportation,
+communication, and other barriers when evacuating during
+an emergency.
+</p>
+
+<p>
+This project examines the geographic relationship between
+emergency shelter locations, reported wheelchair
+accessibility, disability prevalence, and household
+vehicle availability across New Jersey. It identifies
+communities that may benefit from additional attention
+in emergency preparedness planning.
+</p>
+
+<div class="statistics">
+    <div class="stat">
+        <strong>999,922</strong>
+        Estimated residents with disabilities represented
+        in the weighted proximity analysis
+    </div>
+
+    <div class="stat">
+        <strong>2,125</strong>
+        Listed emergency shelters
+    </div>
+
+    <div class="stat">
+        <strong>23</strong>
+        Priority census tracts
+    </div>
+
+    <div class="stat">
+        <strong>14,666</strong>
+        Estimated residents with disabilities
+        in priority tracts
+    </div>
+</div>
+
+<h3>Research Questions</h3>
+
+<ol>
+    <li>How does disability prevalence vary geographically
+    across New Jersey?</li>
+
+    <li>How does proximity to the nearest listed emergency
+    shelter compare with proximity to the nearest shelter
+    reported as wheelchair accessible?</li>
+
+    <li>Which census tracts exhibit elevated disability
+    prevalence, limited household vehicle availability,
+    and greater distance to reported wheelchair-accessible
+    shelters?</li>
+
+    <li>How does reported emergency shelter capacity
+    vary across counties after accounting for population?</li>
+
+    <li>How complete is the available information about
+    shelter accessibility?</li>
+</ol>
+
+</section>
+
+<section id="prevalence">
+
+<h2>1. Geographic Distribution of Disability</h2>
+
+<p>
+Disability prevalence varies substantially across
+New Jersey census tracts. Understanding this geographic
+variation provides a foundation for examining whether
+emergency shelter resources are located near potentially
+vulnerable populations.
+</p>
+
+
+
+<p>
+The map demonstrates considerable variation both within
+and between counties. Higher disability prevalence is
+visible in portions of southern New Jersey, although
+communities with elevated prevalence are distributed
+throughout the state.
+</p>
+
+</section>
+
+<section id="priority">
+
+<h2>2. Identifying Priority Communities</h2>
+
+<p>
+Disability prevalence alone does not establish whether
+a community faces barriers to emergency evacuation.
+This analysis combines three indicators to identify
+census tracts with overlapping potential vulnerabilities.
+</p>
+
+<table>
+    <tr>
+        <th>Indicator</th>
+        <th>Elevated threshold</th>
+    </tr>
+    <tr>
+        <td>Residents with disabilities</td>
+        <td>&ge; 13.67%</td>
+    </tr>
+    <tr>
+        <td>Distance to nearest reported
+        wheelchair-accessible shelter</td>
+        <td>&ge; 3.64 miles</td>
+    </tr>
+    <tr>
+        <td>Households without vehicles</td>
+        <td>&ge; 14.97%</td>
+    </tr>
+</table>
+
+<p>
+Thresholds represent the statewide 75th percentile
+for each indicator among eligible tracts using valid
+estimates. Census tracts meeting all three thresholds
+were designated as priority communities for further
+investigation.
+</p>
+
+<div class="map-grid">
+<figure>
+    <img class="map-image"
+         src="map1_disability_prevalence.png"
+         alt="New Jersey census tract choropleth showing
+         disability prevalence in five percentage categories,
+         with hatching for estimates of low or undetermined
+         reliability.">
+
+    <figcaption>
+        <strong>Figure 1.</strong>
+        Percentage of civilian noninstitutionalized
+        residents with disabilities by census tract.
+        Hatching identifies estimates with a coefficient
+        of variation of at least 40 percent or an undefined
+        coefficient of variation for an available estimate.
+    </figcaption>
+</figure>
+
+<figure>
+    <img class="map-image"
+         src="map2_priority_communities.png"
+         alt="Map identifying 23 priority census tracts
+         across eight New Jersey counties, with symbols
+         sized by estimated residents with disabilities
+         and purple outlines indicating lower reliability.">
+
+    <figcaption>
+        <strong>Figure 2.</strong>
+        Priority communities for accessible emergency
+        shelter planning. Symbol size represents the
+        estimated number of residents with disabilities.
+        Purple outlines identify priority tracts with
+        low or undetermined ACS estimate reliability.
+    </figcaption>
+</figure>
+</div>
+
+<p>
+The analysis identified 23 priority census tracts
+across eight counties, representing an estimated
+14,666 residents with disabilities. Atlantic County
+contains the largest number of priority tracts.
+</p>
+
+<div class="note">
+    Priority communities are screening results intended
+    to support further investigation. They are not
+    validated emergency risk classifications.
+</div>
+
+</section>
+
+<section id="interactive">
+
+<h2>3. Explore Emergency Shelter Accessibility</h2>
+
+<p>
+The interactive map allows users to examine census tract
+characteristics, potential vulnerability, shelter
+locations, accessibility reporting, and county-level
+shelter capacity.
+</p>
+
+<ul>
+    <li>Use the layer control to select the information
+    displayed on the map.</li>
+
+    <li>Hover over geographic features to view summary
+    information.</li>
+
+    <li>Click on individual features to view detailed
+    information.</li>
+
+    <li>Zoom into shelter clusters to examine individual
+    shelter locations.</li>
+
+    <li>Use the ACS reliability layer to investigate
+    uncertainty in the underlying estimates.</li>
+</ul>
+
+<iframe
+    src="NJ_Emergency_Shelter_Analysis.html"
+    title="Interactive New Jersey emergency shelter
+    accessibility map"
+    allowfullscreen>
+</iframe>
+
+<p>
+<a href="NJ_Emergency_Shelter_Analysis.html"
+   target="_blank" rel="noopener">
+   Open the interactive map in a separate window
+</a>
+</p>
+
+<div class="note">
+    <strong>Planning use only:</strong>
+    Listed shelters are not necessarily open or
+    operational during a particular emergency.
+    Reported accessibility information has not been
+    independently verified.
+</div>
+
+</section>
+
+<section id="findings">
+
+<h2>4. Additional Findings</h2>
+
+<h3>Shelter Proximity</h3>
+
+<table>
+    <tr>
+        <th>Proximity measure</th>
+        <th>Weighted mean distance</th>
+    </tr>
+    <tr>
+        <td>Nearest listed shelter</td>
+        <td>0.843 miles</td>
+    </tr>
+    <tr>
+        <td>Nearest reported wheelchair-accessible shelter</td>
+        <td>3.165 miles</td>
+    </tr>
+    <tr>
+        <td>Additional distance</td>
+        <td>2.322 miles</td>
+    </tr>
+</table>
+
+<p>
+When weighted by the estimated population with
+disabilities, the mean distance to the nearest reported
+wheelchair-accessible shelter was approximately 3.75
+times the mean distance to the nearest listed shelter.
+Sensitivity analyses produced similar statewide results
+when alternative analytical approaches were used.
+</p>
+
+<h3>Completeness of Accessibility Information</h3>
+
+<table>
+    <tr>
+        <th>Reported wheelchair accessibility</th>
+        <th>Number</th>
+        <th>Percentage</th>
+    </tr>
+    <tr>
+        <td>Accessible</td>
+        <td>342</td>
+        <td>16.1%</td>
+    </tr>
+    <tr>
+        <td>Inaccessible</td>
+        <td>73</td>
+        <td>3.4%</td>
+    </tr>
+    <tr>
+        <td>Unknown</td>
+        <td>1,710</td>
+        <td>80.5%</td>
+    </tr>
+</table>
+
+<p>
+The high proportion of unknown wheelchair accessibility
+records represents an important information gap.
+Unknown accessibility status should not be interpreted
+as evidence that a shelter is inaccessible.
+</p>
+
+<h3>County Shelter Capacity</h3>
+
+<p>
+Reported evacuation capacity was normalized by county
+population to facilitate comparisons. Considerable
+variation exists in reported shelter capacity per
+1,000 residents across New Jersey counties.
+</p>
+
+<p>
+These differences warrant further investigation but
+do not establish whether a county has sufficient
+operational shelter capacity for a particular emergency.
+County-level results can be explored using the
+interactive map.
+</p>
+
+</section>
+
+<section id="methods">
+
+<h2>5. Data Sources and Methodology</h2>
+
+<h3>FEMA National Shelter System</h3>
+
+<p>
+Emergency shelter records were obtained from the Federal
+Emergency Management Agency National Shelter System
+ArcGIS feature service in GeoJSON format. The dataset
+contains shelter locations, reported evacuation
+capacity, and accessibility information.
+</p>
+
+<p>
+New Jersey shelter records were extracted, and
+accessibility values were classified as reported
+accessible, reported inaccessible, or unknown.
+Missing capacity and accessibility information were
+retained as data quality considerations.
+</p>
+
+<h3>American Community Survey</h3>
+
+<p>
+Population and household characteristics were obtained
+from the U.S. Census Bureau 2020–2024 American Community
+Survey Five-Year Estimates through the Census API.
+</p>
+
+<ul>
+    <li>Table B18101: Sex by Age by Disability Status.</li>
+    <li>Table B08201: Household Size by Vehicles Available.</li>
+</ul>
+
+<p>
+Census estimates and margins of error were converted
+to numeric values. Special missing-value codes were
+treated as missing data. Disability prevalence and
+the percentage of households without vehicles were
+calculated using their respective population and
+household denominators.
+</p>
+
+<h3>Geographic Boundaries</h3>
+
+<p>
+Census tract boundaries were obtained from the
+2024 U.S. Census Bureau TIGER/Line shapefiles and
+cartographic boundary files. New Jersey county
+boundaries were obtained from a 2021 county
+boundary GeoJSON dataset.
+</p>
+
+<p>
+ACS data were joined to census tract geometries
+using geographic identifiers (GEOIDs).
+</p>
+
+<h3>Spatial Analysis</h3>
+
+<p>
+GeoPandas was used to process geographic data and
+perform spatial operations. Geographic layers were
+transformed to a projected coordinate reference
+system appropriate for New Jersey (EPSG:3424).
+</p>
+
+<p>
+Straight-line distances were calculated from census
+tract centroids to the nearest listed shelter and
+the nearest shelter reported as wheelchair accessible.
+Sensitivity analyses examined the effects of excluding
+unpopulated tracts, weighting distances by the
+estimated population with disabilities, and using
+interior representative points instead of centroids.
+</p>
+
+<p>
+Shelter records were aggregated geographically to
+the county level. Reported evacuation capacity
+was divided by county population and multiplied
+by 1,000 to facilitate comparisons.
+</p>
+
+<h3>Estimate Reliability</h3>
+
+<p>
+Coefficients of variation were used to evaluate
+ACS estimate reliability. Estimates with coefficients
+of variation of at least 40 percent, or undefined
+coefficients of variation, were flagged.
+</p>
+
+<p>
+A sensitivity analysis compared vulnerability
+classifications using acceptable-reliability estimates
+with classifications using all valid estimates.
+The final approach retained valid estimates while
+communicating uncertainty through map symbology.
+</p>
+
+<h3>Visualization</h3>
+
+<p>
+Static maps were produced using GeoPandas and
+Matplotlib. The interactive map was produced using
+Folium and Leaflet, with a CARTO Positron basemap,
+thematic geographic layers, clustered shelter markers,
+tooltips, and pop-ups.
+</p>
+
+</section>
+
+<section id="limitations">
+
+<h2>6. Limitations</h2>
+
+<ul>
+    <li>Shelter accessibility information is incomplete
+    and has not been independently verified.</li>
+
+    <li>Wheelchair accessibility does not encompass
+    every accessibility need of individuals with
+    disabilities.</li>
+
+    <li>Straight-line centroid distances do not represent
+    actual travel distances, transportation routes,
+    or evacuation times.</li>
+
+    <li>Census tract characteristics describe geographic
+    populations rather than individual circumstances.
+    Residents with disabilities are not necessarily
+    members of households without vehicles.</li>
+
+    <li>ACS estimates are subject to sampling uncertainty,
+    particularly at smaller geographic scales.</li>
+
+    <li>Vulnerability thresholds are relative statewide
+    thresholds rather than established emergency
+    preparedness standards.</li>
+
+    <li>Reported shelter capacity does not establish
+    actual operational capacity during an emergency.</li>
+</ul>
+
+</section>
+
+<section id="conclusion">
+
+<h2>7. Conclusion and Policy Implications</h2>
+
+<p>
+This study demonstrates how geospatial analysis can
+support inclusive emergency preparedness by identifying
+communities where multiple potential evacuation
+barriers overlap.
+</p>
+
+<p>
+The findings suggest that emergency management
+agencies could benefit from improved accessibility
+reporting, verification of shelter accessibility,
+and closer examination of transportation barriers
+in priority communities.
+</p>
+
+<p>
+Future research could incorporate road-network
+travel distances, accessible transportation resources,
+hazard exposure, and independently verified shelter
+accessibility information.
+</p>
+
+<p>
+The 23 identified priority census tracts provide
+a starting point for further investigation and
+community engagement rather than a definitive
+assessment of emergency preparedness.
+</p>
+
+</section>
+
+<section id="references">
+
+<h2>Data Sources and References</h2>
+
+<p>
+Federal Emergency Management Agency.
+National Shelter System.
+<a href="https://gis.fema.gov/arcgis/rest/services/NSS/FEMA_NSS/FeatureServer/5">
+FEMA ArcGIS feature service.</a>
+</p>
+
+<p>
+U.S. Census Bureau. 2020–2024 American Community
+Survey Five-Year Estimates. Tables B18101 and B08201.
+<a href="https://data.census.gov/">data.census.gov</a>.
+</p>
+
+<p>
+U.S. Census Bureau. 2024 TIGER/Line Shapefiles.
+<a href="https://www.census.gov/geographies/mapping-files/time-series/geo/tiger-line-file.html">
+TIGER/Line geographic boundaries.</a>
+</p>
+
+<p>
+U.S. Census Bureau. 2024 Cartographic Boundary Files.
+<a href="https://www.census.gov/geographies/mapping-files/time-series/geo/cartographic-boundary.html">
+Cartographic boundary files.</a>
+</p>
+
+<p>
+New Jersey county boundaries, 2021.
+NJ_Counties_NGJIN_2021.geojson.
+</p>
+
+</section>
+
+</main>
+
+<footer>
+    Allison Wawrin | Rutgers University<br>
+    Command-Line GIS | Fall 2026<br>
+    Graduate Student Research Project
+</footer>
+
+</body>
+</html>
